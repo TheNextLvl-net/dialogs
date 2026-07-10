@@ -16,50 +16,33 @@ import net.thenextlvl.dialogs.button.Button;
 import net.thenextlvl.dialogs.input.Input;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Optional;
 
 public interface Dialog<S extends Dialog<S>> {
-    S title(Component title);
-
-    S closeWithEscape(boolean close);
-
-    S closeAction(DialogBase.DialogAfterAction afterAction);
-
-    S externalTitle(@Nullable Component externalTitle);
-
-    default S addBody(final Body body) {
-        return addBody(body.build());
-    }
-
-    S addBody(DialogBody body);
-
-    default S addInput(final Input<?> input) {
-        return addInput(input.build());
-    }
-
-    S addInput(DialogInput input);
-
+    @Contract(value = "_ -> new", pure = true)
     static NoticeDialog notice(final Button<?> button) {
-        return notice(button.build());
+        return new SimpleNoticeDialog(button);
     }
 
-    static NoticeDialog notice(final ActionButton button) {
-        return null;
-    }
-
+    @Contract(value = " -> new", pure = true)
     static NoticeDialog notice() {
-        return null;
+        return new SimpleNoticeDialog(null);
     }
 
-    static NoticeDialog confirmation(final Button<?> confirm, final Button<?> cancel) {
-        return confirmation(confirm.build(), cancel.build());
+    @Contract(value = "_, _ -> new", pure = true)
+    static ConfirmationDialog confirmation(final Button<?> confirm, final Button<?> deny) {
+        return new SimpleConfirmationDialog(confirm, deny);
     }
 
-    static NoticeDialog confirmation(final ActionButton confirm, final ActionButton cancel) {
-        return null;
+    @Contract(value = " -> new", pure = true)
+    static MultiActionDialog multiAction() {
+        return new SimpleMultiActionDialog();
     }
 
     static void idk2() {
@@ -131,7 +114,7 @@ public interface Dialog<S extends Dialog<S>> {
                 }), Component.text("button"))
                 .tooltip(Component.text("tooltip"))
                 .width(200);
-        Button.customClick((response, audience) -> {
+        Button.callback((response, audience) -> {
                 }, Component.text("button"))
                 .lifetime(Duration.ofSeconds(22))
                 .uses(1)
@@ -140,7 +123,7 @@ public interface Dialog<S extends Dialog<S>> {
                 .width(22);
         Button.dummy(Component.text("This button does nothing :)"));
 
-        Dialog.confirmation((ActionButton) null, null);
+        Dialog.confirmation(null, null);
         Dialog.multiAction()
                 .exitAction(null)
                 .addButton(null)
@@ -160,12 +143,12 @@ public interface Dialog<S extends Dialog<S>> {
                         .width(22))
                 .addInput(Input.bool("test", Component.text("Test"))
                         .initial(true)
-                        .onFalse("False")
-                        .onTrue("True"))
+                        .falseLabel("False")
+                        .trueLabel("True"))
                 .addInput(Input.option("option", Component.text("Option"))
                         .addOption("idk", Component.text("Idk"))
                         .addOption("idk2", Component.text("Idk2"))
-                        .initial("idk2")
+                        .initialOption("idk2")
                         .hideLabel(false)
                         .width(100))
                 .addInput(Input.text("idk", Component.text("idk"))
@@ -182,7 +165,54 @@ public interface Dialog<S extends Dialog<S>> {
                         .width(2));
     }
 
-    static MultiActionDialog multiAction() {
-        return null;
+    @Contract(pure = true)
+    Component title();
+
+    @Contract(value = "_ -> this", mutates = "this")
+    S title(Component title);
+
+    @Contract(pure = true)
+    boolean closeWithEscape();
+
+    @Contract(value = "_ -> this", mutates = "this")
+    S closeWithEscape(boolean close);
+
+    @Contract(pure = true)
+    DialogBase.DialogAfterAction closeAction();
+
+    @Contract(value = "_ -> this", mutates = "this")
+    S closeAction(DialogBase.DialogAfterAction afterAction);
+
+    @Contract(pure = true)
+    Optional<Component> externalTitle();
+
+    @Contract(value = "_ -> this", mutates = "this")
+    S externalTitle(@Nullable Component externalTitle);
+
+    @Unmodifiable
+    @Contract(pure = true)
+    List<DialogBody> bodies();
+
+    @Contract(value = "_ -> this", mutates = "this")
+    default S addBody(final Body body) {
+        return addBody(body.build());
     }
+
+    @Contract(value = "_ -> this", mutates = "this")
+    S addBody(DialogBody body);
+
+    @Unmodifiable
+    @Contract(pure = true)
+    List<DialogInput> inputs();
+
+    @Contract(value = "_ -> this", mutates = "this")
+    default S addInput(final Input<?> input) {
+        return addInput(input.build());
+    }
+
+    @Contract(value = "_ -> this", mutates = "this")
+    S addInput(DialogInput input);
+
+    @Contract(value = " -> new", pure = true)
+    io.papermc.paper.dialog.Dialog build();
 }

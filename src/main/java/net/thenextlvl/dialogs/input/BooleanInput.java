@@ -3,9 +3,16 @@ package net.thenextlvl.dialogs.input;
 import io.papermc.paper.registry.data.dialog.input.BooleanDialogInput;
 
 public interface BooleanInput extends Input<BooleanDialogInput> {
+    boolean initial();
+
     BooleanInput initial(boolean initial);
 
-    BooleanInput onFalse(String value);
+    // todo: are those even labels, the docs don't really say what that is?
+    String falseLabel();
 
-    BooleanInput onTrue(String value);
+    BooleanInput falseLabel(String label);
+
+    String trueLabel();
+
+    BooleanInput trueLabel(String label);
 }

@@ -13,7 +13,7 @@ public interface Body {
     }
 
     static ItemBody item(final ItemStack itemStack) {
-        return null;
+        return new SimpleItemBody(itemStack);
     }
 
     static PlainMessageDialogBody text(final Component text) {
