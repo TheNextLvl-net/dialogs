@@ -11,11 +11,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 
 final class SimpleTextInput extends SimpleInput<TextDialogInput> implements TextInput {
-    private @Nullable Integer height = null;
-    private @Nullable Integer maxLines = null;
+    private TextDialogInput.@Nullable MultilineOptions options = null;
     private String initial = "";
     private boolean hideLabel = false;
-    private int maxLength = 1000;
+    private int maxLength = Integer.MAX_VALUE;
     private int width = 200;
 
     SimpleTextInput(final Component label, final String key) {
@@ -70,30 +69,27 @@ final class SimpleTextInput extends SimpleInput<TextDialogInput> implements Text
 
     @Override
     public Optional<TextDialogInput.MultilineOptions> multiline() {
-        return height != null || maxLines != null
-                ? Optional.of(TextDialogInput.MultilineOptions.create(height, maxLines))
-                : Optional.empty();
+        return Optional.ofNullable(options);
     }
 
     @Override
-    public TextInput multiline(final TextDialogInput.MultilineOptions options) {
-        this.maxLines = options.maxLines();
-        this.height = options.height();
+    public TextInput multiline(final TextDialogInput.@Nullable MultilineOptions options) {
+        this.options = options;
         return this;
     }
 
     @Override
     public TextInput maxInputLines(@Nullable @Positive final Integer maxLines) {
-        if (maxLines != null) BoundChecker.requirePositive(maxLines, "maxLines");
-        this.maxLines = maxLines;
-        return this;
+        return multiline(options != null || maxLines != null
+                ? TextDialogInput.MultilineOptions.create(maxLines, options != null ? options.height() : null)
+                : null);
     }
 
     @Override
     public TextInput inputHeight(@Nullable @Range(from = 1, to = 512) final Integer height) {
-        if (height != null) BoundChecker.requireRange(height, "height", 1, 512);
-        this.height = height;
-        return this;
+        return multiline(options != null || height != null
+                ? TextDialogInput.MultilineOptions.create(options != null ? options.maxLines() : null, height)
+                : null);
     }
 
     @Override
@@ -102,7 +98,7 @@ final class SimpleTextInput extends SimpleInput<TextDialogInput> implements Text
                 .initial(initial)
                 .labelVisible(!hideLabel)
                 .maxLength(maxLength)
-                .multiline(multiline().orElse(null))
+                .multiline(options)
                 .width(width)
                 .build();
     }
