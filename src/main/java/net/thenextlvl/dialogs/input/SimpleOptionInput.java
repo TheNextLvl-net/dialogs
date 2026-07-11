@@ -3,7 +3,9 @@ package net.thenextlvl.dialogs.input;
 import com.google.common.base.Preconditions;
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
+import io.papermc.paper.util.BoundChecker;
 import net.kyori.adventure.text.Component;
+import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
@@ -67,7 +69,8 @@ final class SimpleOptionInput extends SimpleInput<SingleOptionDialogInput> imple
     }
 
     @Override
-    public OptionInput width(final int width) {
+    public OptionInput width(@Range(from = 1, to = 1024) final int width) {
+        BoundChecker.requireRange(width, "width", 1, 1024);
         this.width = width;
         return this;
     }

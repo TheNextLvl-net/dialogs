@@ -2,6 +2,7 @@ package net.thenextlvl.dialogs.input;
 
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.input.NumberRangeDialogInput;
+import io.papermc.paper.util.BoundChecker;
 import net.kyori.adventure.text.Component;
 import org.checkerframework.checker.index.qual.Positive;
 import org.jetbrains.annotations.Range;
@@ -51,6 +52,7 @@ final class SimpleSliderInput extends SimpleInput<NumberRangeDialogInput> implem
 
     @Override
     public SliderInput step(@Positive @Nullable final Float step) {
+        if (step != null) BoundChecker.requirePositive(step, "width");
         this.step = step;
         return this;
     }
@@ -62,6 +64,7 @@ final class SimpleSliderInput extends SimpleInput<NumberRangeDialogInput> implem
 
     @Override
     public SliderInput width(@Range(from = 1, to = 1024) final int width) {
+        BoundChecker.requireRange(width, "width", 1, 1024);
         this.width = width;
         return this;
     }

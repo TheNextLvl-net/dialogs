@@ -2,6 +2,7 @@ package net.thenextlvl.dialogs.button;
 
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.action.DialogAction;
+import io.papermc.paper.util.BoundChecker;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
@@ -40,6 +41,7 @@ abstract class SimpleButton<T extends Button<T>> implements Button<T> {
 
     @Override
     public T width(@Range(from = 1, to = 1024) final int width) {
+        BoundChecker.requireRange(width, "width", 1, 1024);
         this.width = width;
         return self();
     }

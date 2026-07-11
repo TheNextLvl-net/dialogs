@@ -2,6 +2,7 @@ package net.thenextlvl.dialogs.body;
 
 import io.papermc.paper.registry.data.dialog.body.DialogBody;
 import io.papermc.paper.registry.data.dialog.body.PlainMessageDialogBody;
+import io.papermc.paper.util.BoundChecker;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
@@ -29,6 +30,7 @@ final class SimpleItemBody implements ItemBody {
 
     @Override
     public ItemBody height(@Range(from = 1, to = 256) final int height) {
+        BoundChecker.requireRange(height, "height", 1, 256);
         this.height = height;
         return this;
     }
@@ -62,6 +64,7 @@ final class SimpleItemBody implements ItemBody {
 
     @Override
     public ItemBody width(@Range(from = 1, to = 256) final int width) {
+        BoundChecker.requireRange(width, "width", 1, 256);
         this.width = width;
         return this;
     }

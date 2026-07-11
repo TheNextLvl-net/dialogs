@@ -2,6 +2,7 @@ package net.thenextlvl.dialogs.input;
 
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.input.TextDialogInput;
+import io.papermc.paper.util.BoundChecker;
 import net.kyori.adventure.text.Component;
 import org.checkerframework.checker.index.qual.Positive;
 import org.jetbrains.annotations.Range;
@@ -50,6 +51,7 @@ final class SimpleTextInput extends SimpleInput<TextDialogInput> implements Text
 
     @Override
     public TextInput width(@Range(from = 1, to = 1024) final int width) {
+        BoundChecker.requireRange(width, "width", 1, 1024);
         this.width = width;
         return this;
     }
@@ -61,6 +63,7 @@ final class SimpleTextInput extends SimpleInput<TextDialogInput> implements Text
 
     @Override
     public TextInput maxLength(@Positive final int maxLength) {
+        BoundChecker.requirePositive(maxLength, "maxLength");
         this.maxLength = maxLength;
         return this;
     }
@@ -81,12 +84,14 @@ final class SimpleTextInput extends SimpleInput<TextDialogInput> implements Text
 
     @Override
     public TextInput maxInputLines(@Nullable @Positive final Integer maxLines) {
+        if (maxLines != null) BoundChecker.requirePositive(maxLines, "maxLines");
         this.maxLines = maxLines;
         return this;
     }
 
     @Override
     public TextInput inputHeight(@Nullable @Range(from = 1, to = 512) final Integer height) {
+        if (height != null) BoundChecker.requireRange(height, "height", 1, 512);
         this.height = height;
         return this;
     }

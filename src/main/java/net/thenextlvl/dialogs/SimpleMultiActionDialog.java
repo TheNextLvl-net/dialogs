@@ -1,6 +1,7 @@
 package net.thenextlvl.dialogs;
 
 import io.papermc.paper.registry.data.dialog.type.DialogType;
+import io.papermc.paper.util.BoundChecker;
 import net.thenextlvl.dialogs.button.Button;
 import org.checkerframework.checker.index.qual.Positive;
 import org.jetbrains.annotations.Unmodifiable;
@@ -46,6 +47,7 @@ final class SimpleMultiActionDialog extends SimpleDialog<MultiActionDialog> impl
 
     @Override
     public MultiActionDialog columns(@Positive final int columns) {
+        BoundChecker.requirePositive(columns, "columns");
         this.columns = columns;
         return this;
     }
