@@ -12,7 +12,7 @@ import java.util.Optional;
 abstract class SimpleButton<T extends Button<T>> implements Button<T> {
     private final Component label;
     private @Nullable Component tooltip;
-    private int width;
+    private int width = 200;
 
     protected SimpleButton(final Component label) {
         this.label = label;
