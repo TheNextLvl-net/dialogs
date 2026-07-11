@@ -39,7 +39,7 @@ public interface TextInput extends Input<TextDialogInput> {
     Optional<TextDialogInput.MultilineOptions> multiline();
 
     @Contract(value = "_ -> this", mutates = "this")
-    TextInput multiline(TextDialogInput.MultilineOptions options);
+    TextInput multiline(TextDialogInput.@Nullable MultilineOptions options);
 
     @Contract(value = "_ -> this", mutates = "this")
     TextInput maxInputLines(@Nullable @Positive Integer maxLines);
