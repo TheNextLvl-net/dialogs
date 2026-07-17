@@ -11,13 +11,13 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 
 final class SimpleSliderInput extends SimpleInput<NumberRangeDialogInput> implements SliderInput {
-    private final int min, max;
+    private final float min, max;
     private @Nullable Float initial;
     private @Nullable Float step;
     private String format = "options.generic_value";
     private int width = 200;
 
-    SimpleSliderInput(final Component label, final String key, final int min, final int max) {
+    SimpleSliderInput(final Component label, final String key, final float min, final float max) {
         super(label, key);
         this.min = min;
         this.max = max;

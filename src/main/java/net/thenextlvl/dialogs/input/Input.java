@@ -27,7 +27,7 @@ public interface Input<T extends DialogInput> {
     }
 
     @Contract(value = "_, _, _, _ -> new", pure = true)
-    static SliderInput slider(final String key, final Component label, final int min, final int max) {
+    static SliderInput slider(final String key, final Component label, final float min, final float max) {
         return new SimpleSliderInput(label, key, min, max);
     }
 
